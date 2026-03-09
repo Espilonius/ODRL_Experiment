@@ -1,0 +1,37 @@
+{
+  "@context": {
+    "odrl": "http://www.w3.org/ns/odrl/2/"
+  },
+  "policies": [
+    {
+      "@type": "Offer",
+      "permission": {
+        "target": "dataset1",
+        "action": "read",
+        "assignee": "teacher",
+        "constraint": {
+          "type": "role",
+          "value": "teacher"
+        },
+        "obligation": {
+          "type": "anonymize"
+        }
+      }
+    },
+    {
+      "@type": "Offer",
+      "permission": {
+        "target": "dataset2",
+        "action": "read",
+        "assignee": "student",
+        "constraint": {
+          "type": "role",
+          "value": "student"
+        },
+        "obligation": {
+          "type": "log-access"
+        }
+      }
+    }
+  ]
+}
