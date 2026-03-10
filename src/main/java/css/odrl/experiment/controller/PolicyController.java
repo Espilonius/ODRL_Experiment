@@ -1,10 +1,10 @@
 package css.odrl.experiment.controller;
 
-import css.odrl.experiment.evaluator.PolicyEvaluator;
 import css.odrl.experiment.model.AccessRequest;
-import css.odrl.experiment.model.EvaluationInput;
 import css.odrl.experiment.service.AuthorizationService;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,27 +19,34 @@ public class PolicyController {
 
     // @PostMapping("/evaluate")
     // public String evaluate(
-    //     @RequestBody EvaluationInput input
+    // @RequestBody EvaluationInput input
     // ) {
 
-    //     boolean allowed =
-    //         evaluator.evaluate(
-    //             input.getPolicy(),
-    //             input.getRequest()
-    //         );
+    // boolean allowed =
+    // evaluator.evaluate(
+    // input.getPolicy(),
+    // input.getRequest()
+    // );
 
-    //     return allowed ? "ALLOW" : "DENY";
+    // return allowed ? "ALLOW" : "DENY";
     // }
 
     private final AuthorizationService authorizationService;
 
     @PostMapping("/access")
     public String access(
-            @RequestBody AccessRequest request) {
+            @RequestBody AccessRequest request,
+            Authentication authentication) {
 
-        boolean allowed =
-            authorizationService.authorize(request);
+        String role = authentication.getAuthorities()
+                .iterator()
+                .next()
+                .getAuthority();
 
-        return allowed ? "ALLOW" : "DENY";
+        request.setRole(role);
+
+        if (authorizationService.authorize(request)) return "ALLOW";
+
+        return "DENY";
     }
 }

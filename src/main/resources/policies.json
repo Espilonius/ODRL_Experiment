@@ -1,0 +1,29 @@
+{
+  "policies": [
+    {
+      "permission": {
+        "target": "dataset1",
+        "action": "read",
+        "assignee": "student",
+        "constraint": {
+          "type": "role",
+          "value": "student"
+        },
+        "obligation": {
+          "type": "anonymize"
+        }
+      }
+    },
+    {
+      "permission": {
+        "target": "dataset2",
+        "action": "read",
+        "assignee": "teacher",
+        "constraint": {
+          "type": "role",
+          "value": "teacher"
+        }
+      }
+    }
+  ]
+}
